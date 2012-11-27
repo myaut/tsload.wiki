@@ -30,9 +30,18 @@ Workload is run in thread pool, that means that requests are executing concurren
 
 Considering all of above, workload is identified by:
 * Parameters of workload
-** Request parameters describe all requests that will be executed. They are not varying during experiment, but you can run two workload simultaneously with different request parameters
-** Technical parameters describe what system resources are involved in experiment: i.e. names of network interfaces
+  * Request parameters describe all requests that will be executed. They are not varying during experiment, but you can run two workload simultaneously with different request parameters
+  * Technical parameters describe what system resources are involved in experiment: i.e. names of network interfaces
 * Parameters for thread pool including multithread coefficent and quantum length
 * Time serie of workload
 
+Sets of parameters and it's possible values are provided by modules. For example here is possible parameters for dummy module (used for testing):
+
+
+See also [[Workload parameters]]
+
 ### Monitor agent
+
+Monitor is completely independent from loader, but obviously it should run on testing system. It collects various statistics from system, and sends it to server in on-demand manner. It is modular like tsload (moreover, it will use same routines for loading modules). 
+
+Each module provides   

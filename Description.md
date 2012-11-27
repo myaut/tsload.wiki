@@ -18,6 +18,4 @@ vPerfGenerator architecture has three major parts:
 *  Loader agent that runs on testing system or on client system (for expirements involving network client system should be split from testing system)
 *  Monitor agent that runs on testing system and collects monitoring reports
 
-Agents are written on C, while Server is written on Scala.
-
-Agents are co
+Agents are written on C, while Server is written on Scala. Agents are communicating with Server using [[JSON-TS]] protocol. 

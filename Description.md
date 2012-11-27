@@ -36,7 +36,13 @@ Considering all of above, workload is identified by:
 * Time serie of workload
 
 Sets of parameters and it's possible values are provided by modules. For example here is possible parameters for dummy module (used for testing):
-
+<table>
+<tr><th>type</th><th>name</th><th>data type</th><th>range</th><th>description</th></tr>
+<tr><td>Request</td><td>filesize</td><td>size</td><td>1 byte - 1 Tb</td><td>Size of file which would be benchmarked</td>
+<tr><td>Request</td><td>blocksize</td><td>size</td><td>1 byte - 16 Mb</td><td>Size of block which would be used</td></tr>
+<tr><td>Technical</td><td>path</td><td>string</td><td>len &lt; 512</td><td>Path to file</td></tr>
+<tr><td>Request</td><td>test</td><td>stringset</td><td>read, write</td><td>Benchmark name</td></tr>
+</table>
 
 See also [[Workload parameters]]
 
@@ -44,4 +50,4 @@ See also [[Workload parameters]]
 
 Monitor is completely independent from loader, but obviously it should run on testing system. It collects various statistics from system, and sends it to server in on-demand manner. It is modular like tsload (moreover, it will use same routines for loading modules). 
 
-Each module provides   
+Each module provides _monitoring schema_ about what information and how can be collected. Then user chooses required monitors during experiment, and they run until experiment finishes. Server stores monitor data into database, and may export this information to various tools like Rweb. 

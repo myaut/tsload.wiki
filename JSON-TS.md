@@ -2,7 +2,7 @@
 
 ### Message format
 
-Each message is obviously represented in JSON format, and has one mandatory field: _id_. For commands it is sequence number of invoked command. 
+Each message is obviously represented in JSON format, and has one mandatory field: _id_. For commands it is sequence number of invoked command.  
 
 There are three types of messages:
 * Commands:
@@ -14,4 +14,4 @@ Because of nature of multi-agent environment of vPerfGenerator, traditional RPC 
 Here is dataflow diagram for JSON-TS client/server/agent:
 ![JSON-TS](http://funkyimg.com/u2/2711/662/475282vpg-json-ts.png)
 
-Command invocation is synchronious, so it will block invoking thread until response or error message arrive
+Command invocation is synchronious, so it will block invoking thread until response or error message arrive, while incoming commands, response and error to invoked commands are processed in separate threads - receiver (that reads it from socket) and processor (that notifies invoking thread or executes incoming command).

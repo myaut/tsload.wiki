@@ -3,10 +3,10 @@ _vPerfGenerator_ is a set of tools that allows complex benchmarking of virtualiz
 * Simulated workload - synthetic workload which is simulates real workload as closely as possible (i.e. HP LoadRunner, Sun FileBench)
 * Microbenchmarks - synthetic test which is intended to test single subsystem (like disk,  cpu) in very simple manner. Classical example of microbenchmark utility is Unix dd which sequentally writes data to disk/on filesystem. 
 
-vPerfGenerator mixes all of this approaches:
-1. Information on performance is taken from production systems and represented as set of time series of requests
-2. Based on these time sets, vPerfGenerator creates workload on real applications (like PostgreSQL or some system) or on micro-benchmarks.
-3. vPerfGenerator creates set of monitoring reports that can be used for further performance analysis
+vPerfGenerator mixes all of this approaches:  
+1. Information on performance is taken from production systems and represented as set of time series of requests  
+2.  Based on these time sets, vPerfGenerator creates workload on real applications (like PostgreSQL or some system) or on micro-benchmarks.  
+3. vPerfGenerator creates set of monitoring reports that can be used for further performance analysis  
 
 ## Architecture
 
@@ -18,4 +18,21 @@ vPerfGenerator architecture has three major parts:
 *  Loader agent that runs on testing system or on client system (for expirements involving network client system should be split from testing system)
 *  Monitor agent that runs on testing system and collects monitoring reports
 
-Agents are written on C, while Server is written on Scala. Agents are communicating with Server using [[JSON-TS]] protocol. 
+Agents are written on C, while Server is written on Scala. Agents are communicating with Server using [[JSON-TS]] protocol. To support multiple types of workload and monitoring abilities, vPerfGenerator is modular. When agent starts, it loads all available modules from MODPATH which are actually shared libraries and registers them.
+
+### Loader agent
+
+Key part of vPerfGenerator is tsload loader that generates workload on testing system. It may be run as daemon, then it connects to vPerfGenerator server instance and receives tasks from or as standalone application, then all configuration is read from files (in JSON format). 
+
+After _workload_ configuration is received (from server of files), it prepares environment (i.e. allocating system resources), than notifies server that it is ready to start workloads. After confirmation is received, agent runs requests until time serie associated with workload is not ends or explicit ending of experiment is requested. 
+
+Workload is run in thread pool, that means that requests are executing concurrently according to _multithread coefficent_ (it provided with the rest of workload configuration). All time is split into small amounts of time called _quantums_, and _time serie_ of workload is a vector, which identifies how many requests we should run during quantum. 
+
+Considering all of above, workload is identified by:
+* Parameters of workload
+** Request parameters describe all requests that will be executed. They are not varying during experiment, but you can run two workload simultaneously with different request parameters
+** Technical parameters describe what system resources are involved in experiment: i.e. names of network interfaces
+* Parameters for thread pool including multithread coefficent and quantum length
+* Time serie of workload
+
+### Monitor agent

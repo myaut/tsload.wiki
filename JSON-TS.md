@@ -5,7 +5,24 @@
 Each message is obviously represented in JSON format, and has one mandatory field: _id_. For commands it is sequence number of invoked command.  
 
 There are three types of messages:
-* Commands:
+* Commands:  
+``` {   
+   "id": ...  
+   "cmd": name of the command  
+   "msg": { "arg1": { value of arg1 },  
+            "arg2": { value of arg2 } ... }  
+  } ```
+* Responses:   
+``` {   
+   "id": ...   
+   "response": { "arg1": { value of arg1 },   
+                "arg2": { value of arg2 } ... }   
+  } ```
+* Errors:  
+` { 
+   "id": ...
+   "error": "Error message"
+  } `
 
 ### Structure of clients
 

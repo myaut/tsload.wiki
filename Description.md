@@ -48,7 +48,7 @@ Sets of parameters and it's possible values are provided by modules. For example
 <tr><td>Request</td><td>blocksize</td><td>size</td><td>1 byte - 16 Mb</td><td>Size of block which would be used</td></tr>
 <tr><td>Technical</td><td>path</td><td>string</td><td>len &lt; 512</td><td>Path to file</td></tr>
 <tr><td>Request</td><td>test</td><td>stringset</td><td>read, write</td><td>Benchmark name</td></tr>
-</table>
+<tr><td>Technical</td><td>sparse</td><td>bool</td><td></td><td>Allow sparse creation of file</td></tr></table>
 
 See also [[Workload parameters]]
 

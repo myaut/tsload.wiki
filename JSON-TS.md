@@ -24,6 +24,8 @@ There are three types of messages:
    "error": "Error message"
   } `
 
+**All messages are null-terminated!**
+
 ### Structure of clients
 
 Because of nature of multi-agent environment of vPerfGenerator, traditional RPC protocols are not fit, because they can send requests only in one direction. In JSON-TS, every node may send requests and respond to them, but there is small difference in server and agent behaviour: server listens on socket and accepts connection from everybody, while agent only connects to one dedicated server.

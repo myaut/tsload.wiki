@@ -12,7 +12,9 @@ Features:
 
 Features:
 * Thread pools and multiple request dispatchers
+* Large memory pool instead of libc's heap to eliminate ENOMEM
 * Code clean up, bugfixes
+* Testing
 * standalone tool run-tsload + "fake agent"
 * Multi-platform agent; porting agent to Windows and Solaris (will require major code refactoring)
 

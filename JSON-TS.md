@@ -22,7 +22,17 @@ There are three types of messages:
 ` { 
    "id": ...
    "error": "Error message"
+   "code": ERROR_CODE (integer)
   } `
+
+Error codes:
+<table>
+<tr><th>code</th><th>agent_errcode</th><th>TSClient exception</th><th>comment</th></tr>
+<tr><td>100</td><td>AE_COMMAND_NOT_FOUND</td><td>TSClientCommandNotFound</td><td>Name of command in "cmd" is invalid</td></tr>
+<tr><td>101</td><td>AE_MESSAGE_FORMAT</td><td>TSClientMessageFormatError</td><td>Invalid format of "msg" field</td></tr>
+<tr><td>102</td><td>AE_INVALID_DATA</td><td>TSClientInvalidData</td><td>Invalid data provided in message (internal checks)</td></tr>
+<tr><td>200</td><td>AE_INTERNAL_ERROR</td><td>TSClientError</td><td>Internal error occured while processing message </td></tr>
+</table>
 
 **All messages are null-terminated!**
 
@@ -33,4 +43,7 @@ Because of nature of multi-agent environment of vPerfGenerator, traditional RPC 
 Here is dataflow diagram for JSON-TS client/server/agent:
 ![JSON-TS](http://funkyimg.com/u2/2711/662/475282vpg-json-ts.png)
 
-Command invocation is synchronious, so it will block invoking thread until response or error message arrive, while incoming commands, response and error to invoked commands are processed in separate threads - receiver (that reads it from socket) and processor (that notifies invoking thread or executes incoming command).
+Command invocation is synchronious, so it will block invoking thread until response or error message arrive, while incoming commands, response and error to invoked commands are processed in separate threads - receiver (that reads it from socket) and processor (that notifies invoking thread or executes incoming command). Also, processor on server will spawn separate actor for each processing message to avoid deadlock between agent and server.
+
+### Loader protocol 
+

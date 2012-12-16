@@ -6,32 +6,69 @@ Each message is obviously represented in JSON format, and has one mandatory fiel
 
 There are three types of messages:
 * Commands:  
-``` {   
+``` 
+{   
    "id": ...  
    "cmd": name of the command  
    "msg": { "arg1": { value of arg1 },  
             "arg2": { value of arg2 } ... }  
-  } ```
+  } 
+```
 * Responses:   
-``` {   
+``` 
+{   
    "id": ...   
    "response": { "arg1": { value of arg1 },   
                 "arg2": { value of arg2 } ... }   
-  } ```
+} 
+```
 * Errors:  
-` { 
+```
+{ 
    "id": ...
    "error": "Error message"
    "code": ERROR_CODE (integer)
-  } `
+} 
+```
 
 Error codes:
 <table>
-<tr><th>code</th><th>agent_errcode</th><th>TSClient exception</th><th>comment</th></tr>
-<tr><td>100</td><td>AE_COMMAND_NOT_FOUND</td><td>TSClientCommandNotFound</td><td>Name of command in "cmd" is invalid</td></tr>
-<tr><td>101</td><td>AE_MESSAGE_FORMAT</td><td>TSClientMessageFormatError</td><td>Invalid format of "msg" field</td></tr>
-<tr><td>102</td><td>AE_INVALID_DATA</td><td>TSClientInvalidData</td><td>Invalid data provided in message (internal checks)</td></tr>
-<tr><td>200</td><td>AE_INTERNAL_ERROR</td><td>TSClientError</td><td>Internal error occured while processing message </td></tr>
+<tr>
+	<th>code</th>
+	<th>agent_errcode</th>
+	<th>TSClient exception</th>
+	<th>comment</th>
+</tr>
+<tr>
+	<td>100</td>
+	<td>AE_COMMAND_NOT_FOUND</td>
+	<td>TSClientCommandNotFound</td>
+	<td>Name of command in "cmd" is invalid</td>
+</tr>
+<tr>
+	<td>101</td>
+	<td>AE_MESSAGE_FORMAT</td>
+	<td>TSClientMessageFormatError</td>
+	<td>Invalid format of "msg" field</td>
+</tr>
+<tr>
+	<td>102</td>
+	<td>AE_INVALID_DATA</td>
+	<td>TSClientInvalidData</td>
+	<td>Invalid data provided in message (internal checks)</td>
+</tr>
+<tr>
+	<td>103</td>
+	<td>AE_INVALID_STATE</td>
+	<td>TSClientInvalidState</td>
+	<td>Invalid state of object that used in agent operation</td>
+</tr>
+<tr>
+	<td>200</td>
+	<td>AE_INTERNAL_ERROR</td>
+	<td>TSClientError</td>
+	<td>Internal error occured while processing message </td>
+</tr>
 </table>
 
 **All messages are null-terminated!**

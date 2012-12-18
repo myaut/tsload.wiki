@@ -6,6 +6,7 @@ HowTo for SCons setup: http://www.scons.org/doc/HTML/scons-user/x167.html
 Building agent:
 
 `сd <PROJECT_HOME>/generator-agent`
+
 `scons -Q`
 
 All agent files would be under <PROJECT_HOME>/generator-agent/build directory.

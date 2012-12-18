@@ -14,10 +14,10 @@ Dependencies: Generally, you need to have a gcc4 compiler to be installed in the
 
 **`scons -Q`**
 
-All agent files would be under <PROJECT_HOME>/generator-agent/build directory.
+All agent files would be under _<PROJECT_HOME>/generator-agent/build_ directory.
 
-<PROJECT_HOME>/generator-agent/build/etc/tsload.cfg - config example
+_<PROJECT_HOME>/generator-agent/build/etc/tsload.cfg_ - config example
 
-<PROJECT_HOME>/generator-agent/build/bin/tsload - agent binary file
+_<PROJECT_HOME>/generator-agent/build/bin/tsload_ - agent binary file
 
-<PROJECT_HOME>/generator-agent/build/mod - a set of micro-benchmarks
+_<PROJECT_HOME>/generator-agent/build/mod_ - a set of micro-benchmarks

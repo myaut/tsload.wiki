@@ -6,6 +6,8 @@ HowTo for SCons setup: http://www.scons.org/doc/HTML/scons-user/x167.html
 
 Dependencies: Generally, you need to have a gcc4 compiler to be installed in the system.
 
+
+
 ### Building agent
 
 **`сd <PROJECT_HOME>/generator-agent`**

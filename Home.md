@@ -18,5 +18,5 @@ vPerfGenerator mixes all of this approaches:
 Technical details
 * [[JSON-TS]] protocol
 * [[Loader agent protocol]]
-* [[Building]] loader agent
+* [[Building loader agent]]
 * [[Model]]

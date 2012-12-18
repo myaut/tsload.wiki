@@ -1,4 +1,4 @@
-# SCons
+## SCons
 
 We use SCons (http://www.scons.org/download.php) as a build system.
 

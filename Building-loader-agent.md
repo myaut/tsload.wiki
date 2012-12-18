@@ -4,6 +4,7 @@ We use SCons (http://www.scons.org/download.php) as a build system.
 HowTo for SCons setup: http://www.scons.org/doc/HTML/scons-user/x167.html
 
 Building agent:
+
 `сd <PROJECT_HOME>/generator-agent`
 `scons -Q`
 

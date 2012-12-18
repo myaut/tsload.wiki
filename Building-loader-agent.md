@@ -1,4 +1,4 @@
-SCons
+# SCons
 
 We use SCons (http://www.scons.org/download.php) as a build system.
 
@@ -8,9 +8,9 @@ Dependencies: Generally, you need to have a gcc4 compiler to be installed in the
 
 Building agent:
 
-`сd <PROJECT_HOME>/generator-agent`
+`**сd <PROJECT_HOME>/generator-agent**`
 
-`scons -Q`
+`**scons -Q**`
 
 All agent files would be under <PROJECT_HOME>/generator-agent/build directory.
 

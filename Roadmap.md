@@ -11,12 +11,16 @@ Features:
 ### vPerfGenerator v 0.2
 
 Features:
-* Thread pools and multiple request dispatchers
+* Cross-platform agent; porting agent to Windows and Solaris (readiness 70%)
+* Refactoring: split JSON-specific, agent-specific and generic code
+* Threadpool and multiple request dispatchers for workers
 * Large memory pool instead of libc's heap to eliminate ENOMEM
-* Code clean up, bugfixes
-* Testing
 * standalone tool run-tsload + "fake agent"
-* Multi-platform agent; porting agent to Windows and Solaris (will require major code refactoring)
+* Time source with nanosecond precision
+* Autoconf-like configurable build
+* HostInfo implementation (uname, cpu-memory topology, network interfaces and filesystems)
+* Workload parameter meta-types
+* Unit testing for agent
 
 ### vPerfGenerator v 0.3 - 1.0
 

@@ -11,12 +11,12 @@ Features:
 ### vPerfGenerator v 0.2
 
 Features:
-* Cross-platform agent; porting agent to Windows and Solaris (readiness 70%)
-* Refactoring: split JSON-specific, agent-specific and generic code
+* <s> Cross-platform agent; porting agent to Windows and Solaris (readiness 70%) </s>
+* <s>Refactoring: split JSON-specific, agent-specific and generic code</s>
 * Threadpool and multiple request dispatchers for workers
-* Large memory pool instead of libc's heap to eliminate ENOMEM
-* standalone tool run-tsload + "fake agent"
-* Time source with nanosecond precision
+* <s>Large memory pool instead of libc's heap to eliminate ENOMEM</s> (Needs additional testing for libc's ENOMEM's)
+* <s> standalone tool run-tsload + "fake agent"</s>
+* <s>Time source with nanosecond resolution</s>
 * Autoconf-like configurable build
 * HostInfo implementation (uname, cpu-memory topology, network interfaces and filesystems)
 * Workload parameter meta-types

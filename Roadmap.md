@@ -17,7 +17,7 @@ Features:
 * <s>Large memory pool instead of libc's heap to eliminate ENOMEM</s> (Needs additional testing for libc's ENOMEM's)
 * <s> standalone tool run-tsload + "fake agent"</s>
 * <s>Time source with nanosecond resolution</s>
-* Autoconf-like configurable build
+* <s>Autoconf-like configurable build</s>
 * HostInfo implementation (uname, cpu-memory topology, network interfaces and filesystems)
 * Workload parameter meta-types
 * Unit testing for agent

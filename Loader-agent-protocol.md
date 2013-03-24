@@ -1,4 +1,5 @@
 Describes loader agent API in com.vperflab.tsserver
+Updated to version 0.2
 
 UML sequence diagram for Loader agent is shown here:
 [[LoaderAgentSequence.png]]
@@ -17,36 +18,42 @@ def hello(client: TSClient[TSLoadClient], info: TSHostInfo) : TSHelloResponse
 ```
 It provides various information about host (hostname, number of processors, amount of memory and so on) in `info` parameter. If server successfully registers loader agent, it returns id of agent from database in TSHelloResponse. Agent id currently is not used in further communication.
 
-### getModulesInfo()
+### getWorkloadTypes()
 Server asks for loader configuration, list of modules that shipped with agent in particular. 
 ```scala
-def getModulesInfo() : TSModulesInfo
+def getWorkloadTypes : TSWorkloadTypeList
 ```
-Agent returns Map(moduleName -> TSSingleModuleInfo) and for each module path to module and available workload parameters are provided:
+Agent returns Map(wltypeName -> TSWorkloadType):
 ```scala
-class TSSingleModuleInfo extends TSObject {
+class TSWorkloadType extends TSObject {
+  var module: String = _
   var path: String = _
+  
+  @TSObjContainer(elementClass = classOf[TSWorkloadParamInfo])
   var params: Map[String, TSWorkloadParamInfo] = _
 }
 
-class TSModulesInfo extends TSObject {
-  var modules: Map[String, TSSingleModuleInfo] = _
+class TSWorkloadTypeList extends TSObject {
+  @TSObjContainer(elementClass = classOf[TSWorkloadType])
+  var wltypes: Map[String, TSWorkloadType] = _
 }
 ```
 
 For each parameter agent defines:
-* name (as key in TSSingleModuleInfo.params map)
-* description
-* type (string, integer, etc.). Depending on type, one of TSWorkloadParamInfo derivatives will be instantiated by JSON-TS deserializator: 
+* `name` (as key in TSSingleModuleInfo.params map)
+* `description`
+* `type` (string, integer, etc.). Depending on type, one of TSWorkloadParamInfo derivatives will be instantiated by JSON-TS deserializator: 
   * TSWLParamBooleanInfo
   * TSWLParamIntegerInfo
   * TSWLParamFloatInfo
   * TSWLParamSizeInfo
   * TSWLParamStringInfo
   * TSWLParamStringSetInfo
-* default value - _not implemented yet_
-* range - minimum and maximum for numbers, maximum length for string
-* meta-type - additional info that determines what type of data this param representing (i.e. integer may represent time) - _not implented yet_  
+* `default` - default value for param
+* `range` - minimum and maximum for numbers, maximum length for string
+* `meta-type` - additional info that determines what type of data this param representing (i.e. integer may represent time) - _not implented yet_  
+
+NOTE: `default` and `range` params are optional, so it can be `nil`
 
 ### configureWorkload()
 User desides to start expreriment. Therefore, server sends configure_workload command to client:
@@ -80,21 +87,26 @@ object TSWorkloadStatusCode {
   val SUCCESS = 2
   val FAIL = 3
   val FINISHED = 4
+  val RUNNING = 5
 }
 class TSWorkloadStatus extends TSObject {
   var workload: String = _
   var status: Long = _
-  var done: Long = _
+  var progress: Long = _
   var message: String = _
 }
 ```
 * `workload` - name of reported workload
-* `status` - status code for workload, _done_ - configure progress (in percent)
+* `progress` - number charasteristic of progress
+* `status` - status code for workload
   * `CONFIGURING` - workload is configuring
-  * `SUCCESS` - workload configuration is successfully finished. done = 100
-  * `FAIL` - failure encountered during workload configuration. done = -1
+  * `SUCCESS` - workload configuration is successfully finished. progress = 100
+  * `FAIL` - failure encountered during workload configuration or execution. progress = -1
   * `FINISHED` - workload execution is finished
+  * `RUNNING` - workload execution is currently running. progress = #id of current step
 * `message` - status message
+
+NOTE: since agent 0.2, `done` renamed to `progress`
 
 ### startWorkload()
 When server receives SUCCESS workload status message, it may start workload. Workload are started not immediately start_workload command received because when multiple systems are involved in experiment, network latency may cause mismatch between start times of workload. Server transfers startTime in nanoseconds from UNIX epoch:
@@ -128,6 +140,8 @@ object TSRequestFlag {
   val FINISHED = 0x08
 }
 class TSRequest extends TSObject {
+  var workload_name: String = _  
+    
   var step: Long = _
   var request: Long = _
   var thread: Long = _
@@ -141,6 +155,7 @@ class TSRequestReport extends TSObject {
   var requests: List[TSRequest] = _
 }
 ```
+* `workload_name` - name of workload
 * `step` - id of step 
 * `request` - id of request in step (0 .. numRequests)
 * `thread` - id of thread executed request
@@ -153,6 +168,51 @@ class TSRequestReport extends TSObject {
 
 ### workloadStatus()
 When no steps are left on steps queue for workload, workload is destroyed and workload_status message is sent to server.
+
+## Threadpool API
+
+### getThreadPools()
+Returns available thread pools and dispatchers
+```scala
+def getThreadPools : TSThreadPoolList
+
+class TSThreadPool extends TSObject {
+  var num_threads: Long = _
+  var quantum: Long = _
+  
+  var wl_count: Long = _
+  
+  var disp_name: String = _
+  
+  @TSObjContainer(elementClass = classOf[String])
+  var wl_list: List[String] = _
+}
+
+class TSThreadPoolList extends TSObject {
+  @TSObjContainer(elementClass = classOf[String])
+  var dispatchers: List[String] = _
+  
+  @TSObjContainer(elementClass = classOf[TSThreadPool])
+  var threadpools: Map[String, TSThreadPool] = _
+}
+```
+
+* `num_threads` - number of threads configured in threadpool
+* `quantum` - thread pool quantum in nanoseconds
+* `wl_count` - number of workloads attached to threadpool
+* `disp_name` - name of dispatcher used by threadpool
+* `wl_list` - list of workload names
+
+### createThreadPool()
+```scala
+def createThreadPool(threadpoolName: String, numThreads: Long, quantum: Long, dispName: String)
+```
+
+### destroyThreadPool()
+```scala
+def destroyThreadPool(threadpoolName: String)
+```
+
 
 ## Examples
 

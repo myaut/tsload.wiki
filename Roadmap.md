@@ -20,7 +20,7 @@ Features:
 * <s>Autoconf-like configurable build</s>
 * HostInfo implementation (uname, cpu-memory topology, network interfaces and filesystems)
 * Workload parameter meta-types
-* Unit testing for agent
+* <s>Unit testing for agent</s>
 
 ### vPerfGenerator v 0.3 - 1.0
 

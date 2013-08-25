@@ -92,11 +92,11 @@ So let's make test build of our loader (this example is for Linux).
 
 * Clone sources from GitHub. You may also use rsync to clone them from designated location.
 * Change dir to generator-agent:   
-    `# cd <...>/generator-agent`
+    `# cd <...>/agent`
 * Run SCons:   
     `# scons install`
 * Change dir to default install directory (build/$TSPROJECT-$TSVERSION-$PLATFORM):   
-    `# cd build/vPerfGenerator-agent-0.2-linux2/`
+    `# cd build/tsload-agent-0.2-linux2/`
 * Check version of tsloadd:   
     `# bin/tsloadd -v`
 * Try to run test experiment:   

@@ -6,21 +6,48 @@ Features:
 * Basic functionality for agents: logging, threads, hashmap's and queues (readiness about 80 %)
 * TS loader daemon (readiness about 70 %, run-tsload moved to next release)
 * Workload processing: modules, parameters, processing multiple workloads  (readiness about 60 %)
-* Basic server and web-ui: users, simple agent management, creating/submitting simple experiments (not ready)
 
 ### vPerfGenerator v 0.2
 
-Features:
-* <s> Cross-platform agent; porting agent to Windows and Solaris (readiness 70%) </s>
-* <s>Refactoring: split JSON-specific, agent-specific and generic code</s>
-* Threadpool and multiple request dispatchers for workers
-* <s>Large memory pool instead of libc's heap to eliminate ENOMEM</s> (Needs additional testing for libc's ENOMEM's)
-* <s> standalone tool run-tsload + "fake agent"</s>
-* <s>Time source with nanosecond resolution</s>
-* <s>Autoconf-like configurable build</s>
-* HostInfo implementation (uname, cpu-memory topology, network interfaces and filesystems)
-* Workload parameter meta-types
-* <s>Unit testing for agent</s>
+Agent features:
+* [DONE] Cross-platform agent: porting agent to Windows and Solaris
+* [DONE] Refactoring: split JSON-specific, agent-specific and generic code
+* [DONE] Threadpools API
+* [BUGS] Large memory pool instead of libc's heap to eliminate ENOMEM for memory-intensive workloads
+  * Feature is still EXPERIMENTAL
+* [DONE] standalone tool run-tsload + "fake agent"
+* [BUGS] Time source with nanosecond resolution
+  * time unit tests fails on all platform, because tm_sleep_nano is broken.
+* [DONE] Autoconf-like configurable build
+* [PARTIAL] HostInfo (uname, cpu-memory topology, network interfaces and filesystems)
+  * Network and filesystems still have to be implemented
+  * DiskInfo need to support volume managers, etc.
+* [DONE] Workload parameter meta-types
+* [BUGS] Unit testing
+  * Some tests still fails on Windows
+* [PARTIAL] Libraries API documentation
+  * Integrated with Doxygen, but needs better comments in code and separate docs in doc/
+* [PARTIAL] Integration with OS tracing facilities: ETW, DTrace and SystemTap
+  * Has to implement type translators, also ETW version is a bit buggy
+* [DONE] Request dispatchers
+* [NOTIMPL] Workload request chaining
+* [NOTIMPL] Per-step parameters 
+* [NOTIMPL] Service integration
+  * daemonize() on UNIX platforms that does fork() and implementation as Windows Service
+  * SMF, systemd, sysVinit files
+* [NOTIMPL] Packaging system integration
+  * IPS (Solaris), RPM (Linux), MSI (Windows)
+
+Server features:
+* [DONE] Server message routing via Twisted
+* [PARTIAL] User authorization and management
+  * Needs user management interface for administrator
+  * Roles
+* [DONE] Web/CLI interface basics
+* [PARTIAL] Experiment service 
+* [NOTIMPL] TimeSeries DB - file-based store that is optimized for sequental nature of time series: uses pickle() of tuples
+* [NOTIMPL] Experiment resource manager and scheduler. Allows to allocate agent resource, and they are busy, put experiment on queue
+* [NOTIMPL] Experiment creation interface in CLI/GUI
 
 ### vPerfGenerator v 0.3 - 1.0
 

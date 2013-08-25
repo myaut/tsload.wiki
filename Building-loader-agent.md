@@ -100,5 +100,5 @@ So let's make test build of our loader (this example is for Linux).
 * Check version of tsloadd:   
     `# bin/tsloadd -v`
 * Try to run test experiment:   
-    `# bin/run-tsload.sh -e var/test/`
+    `# bin/run-tsload.sh -e var/busy_wait/`
     

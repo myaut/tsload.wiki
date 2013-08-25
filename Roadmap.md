@@ -1,13 +1,17 @@
 ### vPerfGenerator v 0.1
-Release date: ~15.12.2012
+
+Proof-of-concept release that implements very basic functionality of vPerfGenerator 
 
 Features:
 * JSON-TS protocol client for agent and server (readiness about 95 %)
 * Basic functionality for agents: logging, threads, hashmap's and queues (readiness about 80 %)
 * TS loader daemon (readiness about 70 %, run-tsload moved to next release)
 * Workload processing: modules, parameters, processing multiple workloads  (readiness about 60 %)
+* Scala-based web-interface/server (dead)
 
-### vPerfGenerator v 0.2
+### TSLoad v 0.2
+
+Iterative release, that implements most functionality of TSLoad except for monitorting and modules
 
 Agent features:
 * [DONE] Cross-platform agent: porting agent to Windows and Solaris
@@ -49,7 +53,7 @@ Server features:
 * [NOTIMPL] Experiment resource manager and scheduler. Allows to allocate agent resource, and they are busy, put experiment on queue
 * [NOTIMPL] Experiment creation interface in CLI/GUI
 
-### vPerfGenerator v 0.3 - 1.0
+### TSLoad v 0.3 - 1.0
 
 Features:
 * TS monitor implementation and server support for monitoring

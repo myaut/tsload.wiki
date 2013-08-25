@@ -33,7 +33,7 @@ Agent features:
   * Integrated with Doxygen, but needs better comments in code and separate docs in doc/
 * [PARTIAL] Integration with OS tracing facilities: ETW, DTrace and SystemTap
   * Has to implement type translators, also ETW version is a bit buggy
-* [DONE] Request dispatchers
+* [NOTIMPL] Request dispatchers
 * [NOTIMPL] Workload request chaining
 * [NOTIMPL] Per-step parameters 
 * [NOTIMPL] Service integration

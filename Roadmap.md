@@ -33,6 +33,9 @@ Agent features:
   * Integrated with Doxygen, but needs better comments in code and separate docs in doc/
 * [PARTIAL] Integration with OS tracing facilities: ETW, DTrace and SystemTap
   * Has to implement type translators, also ETW version is a bit buggy
+* [PARTIAL] Random generators/variators API
+  * OS/lib-independent generators and os-dependent generators (i. e. /dev/*random)
+  * More variators: normal, erlang, etc.
 * [NOTIMPL] Request dispatchers
 * [NOTIMPL] Workload request chaining
 * [NOTIMPL] Per-step parameters 
@@ -51,7 +54,8 @@ Server features:
 * [PARTIAL] Experiment service 
 * [NOTIMPL] TimeSeries DB - file-based store that is optimized for sequental nature of time series: uses pickle() of tuples
 * [NOTIMPL] Experiment resource manager and scheduler. Allows to allocate agent resource, and they are busy, put experiment on queue
-* [NOTIMPL] Experiment creation interface in CLI/GUI
+* [PARTIAL] Experiment creation interface in CLI/GUI
+  * Can create experiment in CLI, but only view it in GUI
 
 ### TSLoad v 0.3 - 1.0
 

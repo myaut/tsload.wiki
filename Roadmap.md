@@ -36,7 +36,7 @@ Agent features:
 * [PARTIAL] Random generators/variators API
   * OS/lib-independent generators and os-dependent generators (i. e. /dev/*random)
   * More variators: normal, erlang, etc.
-* [NOTIMPL] Request dispatchers
+* [DONE] Request dispatchers
 * [NOTIMPL] Workload request chaining
 * [NOTIMPL] Per-step parameters 
 * [NOTIMPL] Service integration

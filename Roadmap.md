@@ -16,7 +16,8 @@ Iterative release, that implements most functionality of TSLoad except for monit
 Agent features:
 * [DONE] Cross-platform agent: porting agent to Windows and Solaris
 * [DONE] Refactoring: split JSON-specific, agent-specific and generic code
-* [DONE] Threadpools API
+* [PARTIAL] Threadpools API
+  * Binding to CPUs API
 * [BUGS] Large memory pool instead of libc's heap to eliminate ENOMEM for memory-intensive workloads
   * Feature is still EXPERIMENTAL
 * [DONE] standalone tool run-tsload + "fake agent"
@@ -35,7 +36,6 @@ Agent features:
   * Has to implement type translators, also ETW version is a bit buggy
 * [PARTIAL] Random generators/variators API
   * OS/lib-independent generators and os-dependent generators (i. e. /dev/*random)
-  * More variators: normal, erlang, etc.
 * [DONE] Request dispatchers
 * [NOTIMPL] Workload request chaining
 * [NOTIMPL] Per-step parameters 
@@ -62,3 +62,4 @@ Server features:
 Features:
 * TS monitor implementation and server support for monitoring
 * Loader/monitor modules for cpu, mem, i/o
+* More platforms to support (First of all - BSD)

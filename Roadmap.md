@@ -16,8 +16,7 @@ Iterative release, that implements most functionality of TSLoad except for monit
 Agent features:
 * [DONE] Cross-platform agent: porting agent to Windows and Solaris
 * [DONE] Refactoring: split JSON-specific, agent-specific and generic code
-* [PARTIAL] Threadpools API
-  * Binding to CPUs API
+* [DONE] Threadpools API
 * [BUGS] Large memory pool instead of libc's heap to eliminate ENOMEM for memory-intensive workloads
   * Feature is still EXPERIMENTAL
 * [DONE] standalone tool run-tsload + "fake agent"

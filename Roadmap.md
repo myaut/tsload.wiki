@@ -1,4 +1,4 @@
-### vPerfGenerator v 0.1
+### vPerfGenerator 0.1
 
 Proof-of-concept release that implements very basic functionality of vPerfGenerator 
 
@@ -9,7 +9,7 @@ Features:
 * Workload processing: modules, parameters, processing multiple workloads  (readiness about 60 %)
 * Scala-based web-interface/server (dead)
 
-### TSLoad v 0.2
+### TSLoad 0.2
 
 Iterative release, that implements most functionality of TSLoad except for monitorting and modules
 
@@ -30,12 +30,15 @@ Agent features:
 * [BUGS] Unit testing
   * Some tests still fails on Windows
 * [PARTIAL] Libraries API documentation
-  * Integrated with Doxygen, but needs better comments in code and separate docs in doc/
+  * Need to document tsfile, hostinfo and tsload
+  * Writing common documentation (such as building instructions, code guidelines, etc.)
+  * Indexer tool
 * [PARTIAL] Integration with OS tracing facilities: ETW, DTrace and SystemTap
   * Has to implement type translators, also ETW version is a bit buggy
 * [PARTIAL] Random generators/variators API
   * OS/lib-independent generators and os-dependent generators (i. e. /dev/*random)
-* [DONE] Request dispatchers
+* [PARTIAL] Request dispatchers
+  * Think-time based request dispatcher
 * [NOTIMPL] Workload request chaining
 * [NOTIMPL] Per-step parameters 
 * [NOTIMPL] Service integration
@@ -51,12 +54,17 @@ Server features:
   * Roles
 * [DONE] Web/CLI interface basics
 * [PARTIAL] Experiment service 
-* [NOTIMPL] TimeSeries DB - file-based store that is optimized for sequental nature of time series: uses pickle() of tuples
+* [STARTED] TimeSeries DB - file-based store that is optimized for sequental nature of time series: uses pickle() of tuples
+  * Implemented libtsfile
 * [NOTIMPL] Experiment resource manager and scheduler. Allows to allocate agent resource, and they are busy, put experiment on queue
 * [PARTIAL] Experiment creation interface in CLI/GUI
   * Can create experiment in CLI, but only view it in GUI
 
-### TSLoad v 0.3 - 1.0
+### TSLoad 0.3
+
+Fix release for TSLoad 0.2
+
+### TSLoad 0.4 - 1.0
 
 Features:
 * TS monitor implementation and server support for monitoring

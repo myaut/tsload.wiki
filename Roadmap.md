@@ -58,6 +58,8 @@ Agent features:
   * [DONE] Inter-arrival time request dispatcher
   * [NOTIMPL] Think time based request dispatcher
 * [NOTIMPL] Workload request chaining
+* [NOTIMPL] Random threadpool requests distribution
+* [NOTIMPL] Random workload per-step params
 * [NOTIMPL] Service integration
   * [NOTIMPL] daemonize() on UNIX platforms that does fork()
   * [NOTIMPL]  implementation as Windows Service

@@ -11,29 +11,33 @@ Features:
 
 ### TSLoad 0.2
 
-Iterative release, that implements most functionality of TSLoad except for monitorting and modules.
+Standalone agent (run-tsload) release.
 Would be released than all of below features achieve 'PARTIAL', 'BUGS' or 'DONE' stage
 
 Agent features:
 * [DONE] Cross-platform agent: porting agent to Windows and Solaris
 * [DONE] Refactoring: split JSON-specific, agent-specific and generic code
 * [DONE] Threadpools API
-* [BUGS] Large memory pool instead of libc's heap to eliminate ENOMEM for memory-intensive workloads
-  * Feature is still EXPERIMENTAL
+  * [DONE] Worker CPU binding
+  * [NOTIMPL] Worker scheduler class/priority
+  * [NOTIMPL] Overload policy (discard or queue requests)
+  * [NOTIMPL] Benchmark mode
 * [DONE] standalone tool run-tsload + "fake agent"
 * [BUGS] Time source with nanosecond resolution
   * time unit tests fails on all platform, because tm_sleep_nano is broken.
 * [DONE] Autoconf-like configurable build
 * [PARTIAL] HostInfo
+  * [DONE] uname
+  * [NOTIMPL] SysConfig (i.e. page sizes)
   * [BUGS] CPU/Memory topology
     * Memory topology incomplete for some platforms
   * [PARTIAL] Disk information
-    * Not all information provided, volume managers support
+    * Not all information provided, volume managers support needed
   * [NOTIMPL] Network interfaces  
   * [NOTIMPL] Filesystems
 * [DONE] Workload parameter meta-types
-* [BUGS] Unit testing
-  * Some tests still fails on Windows
+* [PARTIAL] Unit testing
+  * [NOTIMPL] libtsload tests
 * [PARTIAL] Libraries API documentation
   * [DONE] libtscommon documentation
   * [NOTIMPL] libtsfile documentation
@@ -41,7 +45,7 @@ Agent features:
   * [NOTIMPL] libtsload documentation
   * [NOTIMPL] Writing common documentation (such as building instructions, code guidelines, etc.)
   * [DONE] Documentation generator tool
-  * [NOTIMPL] Indexer tool
+  * [DONE] Indexer tool
 * [PARTIAL] Integration with OS tracing facilities: ETW, DTrace and SystemTap
   * [DONE] Basic support for probes (events) and providers 
   * [NOTIMPL] Type translators / tapsets 
@@ -57,19 +61,39 @@ Agent features:
   * [DONE] Common API and simple dispatcher
   * [DONE] Inter-arrival time request dispatcher
   * [NOTIMPL] Think time based request dispatcher
-* [NOTIMPL] Workload request chaining
-* [NOTIMPL] Random threadpool requests distribution
-* [NOTIMPL] Random workload per-step params
+* [DONE] Workload chaining
+* [NOTIMPL] Unbalanced threadpool requests distribution
+* [NOTIMPL] Per-request params
+  * [NOTIMPL] Random-generated param values
+  * [NOTIMPL] Trace-driven loader
+* [PARTIAL] TimeSeries file format
+  * [DONE] libtsfile library
+  * [PARTIAL] TSF utility
+    * CSV backend needed
+  * [PARTIAL] run-tsload integration
+* [NOTIMPL] Simple I/O module for disks
+  * [PARTIAL] swat-import tool for trace-driven load
+  * [PARTIAL] loader module
+* [NOTIMPL] TSLoad bundling
+  * [NOTIMPL] IPS (Solaris)
+  * [NOTIMPL] RPM (Linux)
+  * [NOTIMPL] MSI (Windows)
+
+### TSLoad 0.3
+
+Fix release for TSLoad 0.2
+
+Agent features
+* [PARTIAL] tsloadd agent/API
+  * Currently out-of sync with core
+* [BUGS] Large memory pool instead of libc's heap to eliminate ENOMEM for memory-intensive workloads
+  * Feature is still EXPERIMENTAL
 * [NOTIMPL] Service integration
   * [NOTIMPL] daemonize() on UNIX platforms that does fork()
   * [NOTIMPL]  implementation as Windows Service
   * [NOTIMPL] SMF files (Solaris)
   * [NOTIMPL] systemd unit (Linux)
   * [NOTIMPL] sysVinit files (Linux)
-* [NOTIMPL] Packaging system integration
-  * [NOTIMPL] IPS (Solaris)
-  * [NOTIMPL] RPM (Linux)
-  * [NOTIMPL] MSI (Windows)
 
 Server features:
 * [DONE] Server message routing via Twisted
@@ -83,10 +107,6 @@ Server features:
 * [NOTIMPL] Experiment resource manager and scheduler. Allows to allocate agent resource, and they are busy, put experiment on queue
 * [PARTIAL] Experiment creation interface in CLI/GUI
   * Can create experiment in CLI, but only view it in GUI
-
-### TSLoad 0.3
-
-Fix release for TSLoad 0.2
 
 ### TSLoad 0.4 - 1.0
 

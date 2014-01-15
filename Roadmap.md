@@ -79,9 +79,13 @@ Agent features:
   * [NOTIMPL] RPM (Linux)
   * [NOTIMPL] MSI (Windows)
 
+### TSLoad 0.2.x
+
+Fix/stable release for TSLoad 0.2
+
 ### TSLoad 0.3
 
-Fix release for TSLoad 0.2
+Client/server release for loader
 
 Agent features
 * [PARTIAL] tsloadd agent/API

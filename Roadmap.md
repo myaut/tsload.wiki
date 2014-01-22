@@ -66,11 +66,10 @@ Agent features:
 * [NOTIMPL] Per-request params
   * [NOTIMPL] Random-generated param values
   * [NOTIMPL] Trace-driven loader
-* [PARTIAL] TimeSeries file format
+* [DONE] TimeSeries file format
   * [DONE] libtsfile library
-  * [PARTIAL] TSF utility
-    * CSV backend needed
-  * [PARTIAL] run-tsload integration
+  * [DONE] TSF utility
+  * [DONE] run-tsload integration
 * [NOTIMPL] Simple I/O module for disks
   * [PARTIAL] swat-import tool for trace-driven load
   * [PARTIAL] loader module

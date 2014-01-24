@@ -20,14 +20,16 @@ Agent features:
 * [DONE] Threadpools API
   * [DONE] Worker CPU binding
   * [NOTIMPL] Worker scheduler class/priority
-  * [NOTIMPL] Overload policy (discard or queue requests)
+  * [DONE] Overload policy (discard or queue requests)
+  * [DONE] Worker dispatchers 
   * [NOTIMPL] Benchmark mode
 * [DONE] standalone tool run-tsload + "fake agent"
 * [BUGS] Time source with nanosecond resolution
   * time unit tests fails on all platform, because tm_sleep_nano is broken.
 * [DONE] Autoconf-like configurable build
 * [PARTIAL] HostInfo
-  * [DONE] uname
+  * [PARTIAL] uname
+     * Machine Model 
   * [NOTIMPL] SysConfig (i.e. page sizes)
   * [BUGS] CPU/Memory topology
     * Memory topology incomplete for some platforms
@@ -62,7 +64,6 @@ Agent features:
   * [DONE] Inter-arrival time request dispatcher
   * [NOTIMPL] Think time based request dispatcher
 * [DONE] Workload chaining
-* [NOTIMPL] Unbalanced threadpool requests distribution
 * [NOTIMPL] Per-request params
   * [NOTIMPL] Random-generated param values
   * [NOTIMPL] Trace-driven loader

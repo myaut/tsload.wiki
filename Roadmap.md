@@ -51,10 +51,10 @@ Agent features:
 * [PARTIAL] Integration with OS tracing facilities: ETW, DTrace and SystemTap
   * [DONE] Basic support for probes (events) and providers 
   * [NOTIMPL] Type translators / tapsets 
-* [PARTIAL] Random generators
+* [DONE] Random generators
   * [DONE] libc-based generator
-  * [NOTIMPL] OS/lib-independent generators
-  * [NOTIMPL] os-dependent generators (i. e. /dev/*random)
+  * [DONE] OS/lib-independent generators
+  * [DONE] os-dependent generators (i. e. /dev/*random)
 * [DONE] Random variators API
   * [DONE] Uniform/Exponential distribution
   * [DONE] Erlang distribution
@@ -64,8 +64,8 @@ Agent features:
   * [DONE] Inter-arrival time request dispatcher
   * [NOTIMPL] Think time based request dispatcher
 * [DONE] Workload chaining
-* [NOTIMPL] Per-request params
-  * [NOTIMPL] Random-generated param values
+* [PARTIAL] Per-request params
+  * [PARTIAL] Random-generated param values
   * [NOTIMPL] Trace-driven loader
 * [DONE] TimeSeries file format
   * [DONE] libtsfile library

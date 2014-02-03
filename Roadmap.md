@@ -19,7 +19,7 @@ Agent features:
 * [DONE] Refactoring: split JSON-specific, agent-specific and generic code
 * [DONE] Threadpools API
   * [DONE] Worker CPU binding
-  * [NOTIMPL] Worker scheduler class/priority
+  * [DONE] Worker scheduler policy/priority
   * [DONE] Overload policy (discard or queue requests)
   * [DONE] Worker dispatchers 
   * [NOTIMPL] Benchmark mode
@@ -59,10 +59,10 @@ Agent features:
   * [DONE] Uniform/Exponential distribution
   * [DONE] Erlang distribution
   * [DONE] Normal distribution
-* [PARTIAL] Request dispatchers
-  * [DONE] Common API and simple dispatcher
-  * [DONE] Inter-arrival time request dispatcher
-  * [NOTIMPL] Think time based request dispatcher
+* [DONE] Request schedulers
+  * [DONE] Common API and simple scheduler
+  * [DONE] Inter-arrival time request scheduler
+  * [DONE] Think time based request scheduler
 * [DONE] Workload chaining
 * [PARTIAL] Per-request params
   * [PARTIAL] Random-generated param values

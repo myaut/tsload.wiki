@@ -22,8 +22,10 @@ Agent features:
   * [DONE] Worker scheduler policy/priority
   * [DONE] Overload policy (discard or queue requests)
   * [DONE] Worker dispatchers 
-  * [NOTIMPL] Benchmark mode
-* [DONE] standalone tool run-tsload + "fake agent"
+  * [DONE] Benchmark mode
+* [PARTIAL] standalone runner (without server) - TSExperiment
+  * [DONE] Replace run-tsload with tsexperiment
+  * [NOTIMPL] Config management capabilities are weak
 * [BUGS] Time source with nanosecond resolution
   * time unit tests fails on all platform, because tm_sleep_nano is broken.
 * [DONE] Autoconf-like configurable build
@@ -40,6 +42,7 @@ Agent features:
 * [DONE] Workload parameter meta-types
 * [PARTIAL] Unit testing
   * [NOTIMPL] libtsload tests
+  * [NOTIMPL] Integrational tests (i.e. fuzzy experiment configs)
 * [PARTIAL] Libraries API documentation
   * [DONE] libtscommon documentation
   * [NOTIMPL] libtsfile documentation

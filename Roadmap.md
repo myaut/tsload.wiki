@@ -11,8 +11,7 @@ Features:
 
 ### TSLoad 0.2
 
-Standalone agent (run-tsload) release.
-Would be released than all of below features achieve 'PARTIAL', 'BUGS' or 'DONE' stage
+Standalone agent (tsexperiment) release.
 
 Agent features:
 * [DONE] Cross-platform agent: porting agent to Windows and Solaris

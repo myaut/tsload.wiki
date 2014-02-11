@@ -39,8 +39,9 @@ Agent features:
   * [NOTIMPL] Network interfaces  
   * [NOTIMPL] Filesystems
 * [DONE] Workload parameter meta-types
-* [PARTIAL] Unit testing
-  * [NOTIMPL] libtsload tests
+* [PARTIAL] Testing
+  * [DONE] libtscommon unit tests
+  * [NOTIMPL] libtsload unit tests
   * [NOTIMPL] Integrational tests (i.e. fuzzy experiment configs)
 * [PARTIAL] Libraries API documentation
   * [DONE] libtscommon documentation
@@ -66,16 +67,19 @@ Agent features:
   * [DONE] Inter-arrival time request scheduler
   * [DONE] Think time based request scheduler
 * [DONE] Workload chaining
-* [PARTIAL] Per-request params
-  * [PARTIAL] Random-generated param values
-  * [NOTIMPL] Trace-driven loader
+* [DONE] Per-request params
+  * [DONE] Random-generated param values
+  * [DONE] Trace-driven loader
 * [DONE] TimeSeries file format
   * [DONE] libtsfile library
   * [DONE] TSF utility
   * [DONE] run-tsload integration
-* [NOTIMPL] Simple I/O module for disks
-  * [PARTIAL] swat-import tool for trace-driven load
-  * [PARTIAL] loader module
+* [PARTIAL] Modules
+ * [PARTIAL] Port 'bigmem' from tsload-mbench
+ * [NOTIMPL] Simple I/O module for disks
+    * [PARTIAL] swat-import tool for trace-driven load
+    * [PARTIAL] loader module
+ * [PARTIAL] Port and improve 'http' from tsload-mbench
 * [NOTIMPL] TSLoad bundling
   * [NOTIMPL] IPS (Solaris)
   * [NOTIMPL] RPM (Linux)

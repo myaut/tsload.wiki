@@ -47,8 +47,8 @@ Agent features:
   * [DONE] libtscommon documentation
   * [NOTIMPL] libtsfile documentation
   * [NOTIMPL] libhostinfo documentation 
-  * [NOTIMPL] libtsload documentation
-  * [NOTIMPL] Writing common documentation (such as building instructions, code guidelines, etc.)
+  * [DONE] libtsload documentation
+  * [PARTIAL] Writing common documentation (such as building instructions, code guidelines, etc.)
   * [DONE] Documentation generator tool
   * [DONE] Indexer tool
 * [PARTIAL] Integration with OS tracing facilities: ETW, DTrace and SystemTap
@@ -80,6 +80,7 @@ Agent features:
     * [PARTIAL] swat-import tool for trace-driven load
     * [PARTIAL] loader module
  * [PARTIAL] Port and improve 'http' from tsload-mbench
+* [NOTIMPL] Tunables API
 * [NOTIMPL] TSLoad bundling
   * [NOTIMPL] IPS (Solaris)
   * [NOTIMPL] RPM (Linux)

@@ -99,6 +99,9 @@ Agent features
   * Currently out-of sync with core
 * [BUGS] Large memory pool instead of libc's heap to eliminate ENOMEM for memory-intensive workloads
   * Feature is still EXPERIMENTAL
+* [NOTIMPL] APIs for CPU counters access from benchmark module
+  * perf on Linux
+  * cpc on Solaris
 * [NOTIMPL] Service integration
   * [NOTIMPL] daemonize() on UNIX platforms that does fork()
   * [NOTIMPL]  implementation as Windows Service

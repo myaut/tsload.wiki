@@ -29,9 +29,8 @@ Agent features:
   * time unit tests fails on all platform, because tm_sleep_nano is broken.
 * [DONE] Autoconf-like configurable build
 * [PARTIAL] HostInfo
-  * [PARTIAL] uname
-     * Machine Model 
-  * [NOTIMPL] SysConfig (i.e. page sizes)
+  * [DONE] uname
+  * [PARTIAL] SysConfig (i.e. page sizes)
   * [BUGS] CPU/Memory topology
     * Memory topology incomplete for some platforms
   * [PARTIAL] Disk information

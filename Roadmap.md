@@ -22,9 +22,7 @@ Agent features:
   * [DONE] Overload policy (discard or queue requests)
   * [DONE] Worker dispatchers 
   * [DONE] Benchmark mode
-* [PARTIAL] standalone runner (without server) - TSExperiment
-  * [DONE] Replace run-tsload with tsexperiment
-  * [NOTIMPL] Config management capabilities are weak
+* [DONE] standalone runner (without server) - TSExperiment
 * [BUGS] Time source with nanosecond resolution
   * time unit tests fails on all platform, because tm_sleep_nano is broken.
 * [DONE] Autoconf-like configurable build
@@ -50,9 +48,8 @@ Agent features:
   * [PARTIAL] Writing common documentation (such as building instructions, code guidelines, etc.)
   * [DONE] Documentation generator tool
   * [DONE] Indexer tool
-* [PARTIAL] Integration with OS tracing facilities: ETW, DTrace and SystemTap
+* [DONE] Integration with OS tracing facilities: ETW, DTrace and SystemTap
   * [DONE] Basic support for probes (events) and providers 
-  * [NOTIMPL] Type translators / tapsets 
 * [DONE] Random generators
   * [DONE] libc-based generator
   * [DONE] OS/lib-independent generators
@@ -79,7 +76,7 @@ Agent features:
     * [PARTIAL] swat-import tool for trace-driven load
     * [PARTIAL] loader module
  * [PARTIAL] Port and improve 'http' from tsload-mbench
-* [NOTIMPL] Tunables API
+* [DONE] Tunables API
 * [NOTIMPL] TSLoad bundling
   * [NOTIMPL] IPS (Solaris)
   * [NOTIMPL] RPM (Linux)
@@ -91,16 +88,22 @@ Fix/stable release for TSLoad 0.2
 
 ### TSLoad 0.3
 
-Client/server release for loader
+Client/server release for loader + monitoring capabilities
 
 Agent features
+* [PARTIAL] TSExperiment
+  * [NOTIMPL] Capabilities of creation experiments from CLI
+  * [NOTIMPL] Config 'diff'
 * [PARTIAL] tsloadd agent/API
   * Currently out-of sync with core
 * [BUGS] Large memory pool instead of libc's heap to eliminate ENOMEM for memory-intensive workloads
   * Feature is still EXPERIMENTAL
-* [NOTIMPL] APIs for CPU counters access from benchmark module
-  * perf on Linux
-  * cpc on Solaris
+* [NOTIMPL] Per-request monitors
+  * [NOTIMPL] APIs for CPU counters access from benchmark module (monitor)
+    * perf on Linux
+    * cpc on Solaris
+* [NOTIMPL] Global system monitors
+* [NOTIMPL] ETrace: type translators/tapsets
 * [NOTIMPL] Service integration
   * [NOTIMPL] daemonize() on UNIX platforms that does fork()
   * [NOTIMPL]  implementation as Windows Service
@@ -124,6 +127,5 @@ Server features:
 ### TSLoad 0.4 - 1.0
 
 Features:
-* TS monitor implementation and server support for monitoring
 * Loader/monitor modules for cpu, mem, i/o
 * More platforms to support (First of all - BSD)

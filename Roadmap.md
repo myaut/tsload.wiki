@@ -104,6 +104,7 @@ Agent features
     * cpc on Solaris
 * [NOTIMPL] Global system monitors
 * [NOTIMPL] ETrace: type translators/tapsets
+* [NOTIMPL] New, lightweight implementation for libjson
 * [NOTIMPL] Service integration
   * [NOTIMPL] daemonize() on UNIX platforms that does fork()
   * [NOTIMPL]  implementation as Windows Service

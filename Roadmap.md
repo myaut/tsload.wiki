@@ -77,6 +77,7 @@ Agent features:
     * [PARTIAL] loader module
  * [PARTIAL] Port and improve 'http' from tsload-mbench
 * [DONE] Tunables API
+* [DONE] New, lightweight implementation for libjson
 * [NOTIMPL] TSLoad bundling
   * [NOTIMPL] IPS (Solaris)
   * [NOTIMPL] RPM (Linux)
@@ -104,7 +105,6 @@ Agent features
     * cpc on Solaris
 * [NOTIMPL] Global system monitors
 * [NOTIMPL] ETrace: type translators/tapsets
-* [NOTIMPL] New, lightweight implementation for libjson
 * [NOTIMPL] Virtual queue length limitations and policy (i.e. first came last served)
 * [NOTIMPL] Service integration
   * [NOTIMPL] daemonize() on UNIX platforms that does fork()

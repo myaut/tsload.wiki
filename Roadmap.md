@@ -33,7 +33,7 @@ Agent features:
     * Memory topology incomplete for some platforms
   * [PARTIAL] Disk information
     * Not all information provided, volume managers support needed
-  * [NOTIMPL] Network interfaces  
+  * [PARTIAL] Network interfaces  
   * [NOTIMPL] Filesystems
 * [DONE] Workload parameter meta-types
 * [PARTIAL] Testing

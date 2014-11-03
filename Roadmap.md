@@ -36,10 +36,10 @@ Agent features:
   * [PARTIAL] Network interfaces  
   * [NOTIMPL] Filesystems
 * [DONE] Workload parameter meta-types
-* [PARTIAL] Testing
+* [DONE] Testing
   * [DONE] libtscommon unit tests
-  * [NOTIMPL] libtsload unit tests
-  * [NOTIMPL] Integrational tests (i.e. fuzzy experiment configs)
+  * [DONE] libtsload unit tests
+  * [DONE] Integrational tests (i.e. fuzzy experiment configs)
 * [PARTIAL] Libraries API documentation
   * [DONE] libtscommon documentation
   * [NOTIMPL] libtsfile documentation
@@ -95,6 +95,7 @@ Agent features
 * [PARTIAL] TSExperiment
   * [NOTIMPL] Capabilities of creation experiments from CLI
   * [NOTIMPL] Config 'diff'
+  * [NOTIMPL] ncurses frontend on POSIX
 * [PARTIAL] tsloadd agent/API
   * Currently out-of sync with core
 * [BUGS] Large memory pool instead of libc's heap to eliminate ENOMEM for memory-intensive workloads

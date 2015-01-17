@@ -89,15 +89,14 @@ Fix/stable release for TSLoad 0.2
 
 ### TSLoad 0.3
 
-Client/server release for loader + monitoring capabilities
+Monitoring capabilities
 
-Agent features
 * [PARTIAL] TSExperiment
   * [NOTIMPL] Capabilities of creation experiments from CLI
   * [NOTIMPL] Config 'diff'
-  * [NOTIMPL] ncurses frontend on POSIX
-* [PARTIAL] tsloadd agent/API
-  * Currently out-of sync with core
+  * [NOTIMPL] customizable front-ends 
+     * [NOTIMPL] ncurses frontend on POSIX
+* [NOTIMPL] More types of modules: randgen & monitor modules
 * [BUGS] Large memory pool instead of libc's heap to eliminate ENOMEM for memory-intensive workloads
   * Feature is still EXPERIMENTAL
 * [NOTIMPL] Per-request monitors
@@ -107,12 +106,23 @@ Agent features
 * [NOTIMPL] Global system monitors
 * [NOTIMPL] ETrace: type translators/tapsets
 * [NOTIMPL] Virtual queue length limitations and policy (i.e. first came last served)
+* [NOTIMPL] Hybrid process/thread worker pools
+  * For threads that are located in external processes use POSIX IPC and Windows equivalents: shared memory for storing request data and semaphores for waiting operations
+
+### TSLoad 0.4
+
+Client/server capabilities
+
+Agent features
+* [PARTIAL] tsloadd agent/API
+  * Currently out-of sync with core
 * [NOTIMPL] Service integration
   * [NOTIMPL] daemonize() on UNIX platforms that does fork()
   * [NOTIMPL]  implementation as Windows Service
   * [NOTIMPL] SMF files (Solaris)
   * [NOTIMPL] systemd unit (Linux)
   * [NOTIMPL] sysVinit files (Linux)
+
 
 Server features:
 * [DONE] Server message routing via Twisted

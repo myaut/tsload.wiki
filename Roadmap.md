@@ -23,8 +23,7 @@ Agent features:
   * [DONE] Worker dispatchers 
   * [DONE] Benchmark mode
 * [DONE] standalone runner (without server) - TSExperiment
-* [BUGS] Time source with nanosecond resolution
-  * time unit tests fails on all platform, because tm_sleep_nano is broken.
+* [DONE] Time source with nanosecond resolution
 * [DONE] Autoconf-like configurable build
 * [PARTIAL] HostInfo
   * [DONE] uname
@@ -79,8 +78,10 @@ Agent features:
 * [DONE] Tunables API
 * [DONE] New, lightweight implementation for libjson
 * [NOTIMPL] TSLoad bundling
-  * [NOTIMPL] IPS (Solaris)
-  * [NOTIMPL] RPM (Linux)
+  * [NOTIMPL] IPS (Solaris 11)
+  * [NOTIMPL] SVRv4 PKG (Solaris 10)
+  * [NOTIMPL] RPM (RHEL6,7)
+  * [NOTIMPL] DEB (Ubuntu Server, Debian)
   * [NOTIMPL] MSI (Windows)
 
 ### TSLoad 0.2.x

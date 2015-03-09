@@ -33,7 +33,7 @@ Agent features:
   * [PARTIAL] Disk information
     * Not all information provided, volume managers support needed
   * [PARTIAL] Network interfaces  
-  * [NOTIMPL] Filesystems
+  * [PARTIAL] Filesystems
 * [DONE] Workload parameter meta-types
 * [DONE] Testing
   * [DONE] libtscommon unit tests

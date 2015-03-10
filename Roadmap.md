@@ -100,6 +100,7 @@ Monitoring capabilities
 * [NOTIMPL] More types of modules: randgen & monitor modules
 * [BUGS] Large memory pool instead of libc's heap to eliminate ENOMEM for memory-intensive workloads
   * Feature is still EXPERIMENTAL
+* [NOTIMPL] HostInfo: MT-safe HiObject with list snapshots
 * [NOTIMPL] Per-request monitors
   * [NOTIMPL] APIs for CPU counters access from benchmark module (monitor)
     * perf on Linux

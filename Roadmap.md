@@ -42,7 +42,7 @@ Agent features:
 * [PARTIAL] Libraries API documentation
   * [DONE] libtscommon documentation
   * [NOTIMPL] libtsfile documentation
-  * [NOTIMPL] libhostinfo documentation 
+  * [DONE] libhostinfo documentation 
   * [DONE] libtsload documentation
   * [PARTIAL] Writing common documentation (such as building instructions, code guidelines, etc.)
   * [DONE] Documentation generator tool
@@ -108,6 +108,7 @@ Monitoring capabilities
 * [NOTIMPL] Global system monitors
 * [NOTIMPL] ETrace: type translators/tapsets
 * [NOTIMPL] Virtual queue length limitations and policy (i.e. first came last served)
+* [NOTIMPL] TSFile v2 with indexes and dynamic strings
 * [NOTIMPL] Hybrid process/thread worker pools
   * For threads that are located in external processes use POSIX IPC and Windows equivalents: shared memory for storing request data and semaphores for waiting operations
 
@@ -139,7 +140,7 @@ Server features:
 * [PARTIAL] Experiment creation interface in CLI/GUI
   * Can create experiment in CLI, but only view it in GUI
 
-### TSLoad 0.4 - 1.0
+### TSLoad 0.5 - 1.0
 
 Features:
 * Loader/monitor modules for cpu, mem, i/o

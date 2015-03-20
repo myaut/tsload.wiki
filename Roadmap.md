@@ -97,7 +97,7 @@ Monitoring capabilities
   * [NOTIMPL] Config 'diff'
   * [NOTIMPL] customizable front-ends 
      * [NOTIMPL] ncurses frontend on POSIX
-* [NOTIMPL] More types of modules: randgen & monitor modules
+* [PARTIAL] More types of modules: randgen & monitor modules
 * [BUGS] Large memory pool instead of libc's heap to eliminate ENOMEM for memory-intensive workloads
   * Feature is still EXPERIMENTAL
 * [NOTIMPL] HostInfo: MT-safe HiObject with list snapshots

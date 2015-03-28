@@ -107,10 +107,23 @@ Monitoring capabilities
     * cpc on Solaris
 * [NOTIMPL] Global system monitors
 * [NOTIMPL] ETrace: type translators/tapsets
-* [NOTIMPL] Virtual queue length limitations and policy (i.e. first came last served)
 * [NOTIMPL] TSFile v2 with indexes and dynamic strings
-* [NOTIMPL] Hybrid process/thread worker pools
-  * For threads that are located in external processes use POSIX IPC and Windows equivalents: shared memory for storing request data and semaphores for waiting operations
+
+#### Channel & Loaders infrastructure
+
+Replace threadpools with channels & loaders hierarchy (modular)
+
+* [NOTIMPL] Process/threadpool loaders
+   * [NOTIMPL] Local threadpool loader
+   * [NOTIMPL] Process loader
+   * [NOTIMPL] Hybrid loader
+   * [NOTIMPL] Support for scheduler changing
+* [NOTIMPL] Channels
+   * [NOTIMPL] Local memory channel
+   * [NOTIMPL] Unix socket channel (POSIX)
+   * [NOTIMPL] Named pipe channel
+   * [NOTIMPL] TCP/IP channel
+* [NOTIMPL] Scheduler & balancers
 
 ### TSLoad 0.4
 

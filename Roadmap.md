@@ -71,10 +71,8 @@ Agent features:
   * [DONE] run-tsload integration
 * [PARTIAL] Modules
  * [PARTIAL] Port 'bigmem' from tsload-mbench
- * [NOTIMPL] Simple I/O module for disks
-    * [PARTIAL] swat-import tool for trace-driven load
-    * [PARTIAL] loader module
- * [PARTIAL] Port and improve 'http' from tsload-mbench
+ * [DONE] Simple I/O module for disks
+ * [DONE] Port 'http' from tsload-mbench
 * [DONE] Tunables API
 * [DONE] New, lightweight implementation for libjson
 * [NOTIMPL] TSLoad bundling
@@ -108,6 +106,7 @@ Monitoring capabilities
 * [NOTIMPL] Global system monitors
 * [NOTIMPL] ETrace: type translators/tapsets
 * [NOTIMPL] TSFile v2 with indexes and dynamic strings
+* [NOTIMPL] Block I/O tracer as helper to SimpleIO
 
 #### Channel & Loaders infrastructure
 

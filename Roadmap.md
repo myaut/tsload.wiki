@@ -79,7 +79,7 @@ Agent features:
   * [NOTIMPL] IPS (Solaris 11)
   * [NOTIMPL] SVRv4 PKG (Solaris 10)
   * [NOTIMPL] RPM (RHEL6,7)
-  * [NOTIMPL] DEB (Ubuntu Server, Debian)
+  * [DONE] DEB (Ubuntu Server)
   * [NOTIMPL] MSI (Windows)
 
 ### TSLoad 0.2.x
